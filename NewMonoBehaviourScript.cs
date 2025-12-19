@@ -18,16 +18,21 @@ public class NPC : MonoBehaviour
         health += level;
         print("Lives:"+ health);
     }
-
+    void OnTriggerEnter(Collider other) {
+        health -= 1;
+        Vector3 newPosition = other.transform.position;
+        newPosition.y = 10;
+        other.transform.position = newPosition;
+    }
     // Update is called once per frame
     void Update()
     {
          Vector3 newPosition = transform.position;
          newPosition.z += speed * Time.deltaTime;
          transform.position = newPosition;
+         if (health <= 0) {
+             Destroy(gameObject);
+        }
+        print(health);
     }
 }
-
-
-
-
